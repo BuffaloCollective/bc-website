@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buffalo Collective: Opt-Out Received</title>
+  <meta name="description" content="Your opt-out has been received.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://buffalocollective.co/opt-out">
+  <link rel="icon" type="image/png" href="assets/images/logo/emerald-buffalo-face.png">
+  <link rel="icon" type="image/png" href="assets/images/logo/emerald-buffalo-face.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/png" href="assets/images/logo/white-buffalo-face.png" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="assets/images/logo/emerald-buffalo-face.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,600;1,700;1,800;1,900&family=Zalando+Sans+Expanded:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Fathom - beautiful, simple website analytics -->
+  <script src="https://cdn.usefathom.com/script.js" data-site="MMWWTZFU" defer></script>
+  <!-- / Fathom -->
+</head>
+<body class="opt-out">
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div id="reading-indicator"></div>
+
+  <nav class="site-nav" id="site-nav">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/images/logo/white-full-logo.png" alt="Buffalo Collective" width="160" loading="eager">
+    </a>
+    <ul class="nav-links" role="list" id="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#footer-subscribe" class="btn btn-primary">Subscribe</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============================================================
+         Opt-out landing: linked from the migration email for subscribers
+         who don't want to move to the MBA for the Matriarchy Substack.
+         Not linked or in the sitemap.
+         ============================================================ -->
+    <section class="section texture-section texture-section--dim no-shadow" style="min-height: 100vh; padding-top: clamp(140px, 16vh, 220px); padding-bottom: clamp(60px, 10vh, 140px); display: flex; flex-direction: column; justify-content: flex-end;">
+      <div class="texture-bg" data-flip-y="true" style="background-image: url('assets/images/textures/texture-stripes.jpg');"></div>
+
+      <div class="container">
+        <h1 class="t-display hero-rise" style="color: var(--brown);">
+          Message received!
+        </h1>
+        <h2 class="t-italic hero-rise" style="margin-top: 0.5rem; color: var(--brown); animation-delay: 850ms;">
+          You will not be migrated to the MBA for the Matriarchy substack.
+        </h2>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       Footer
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-logo">
+      <img src="assets/images/logo/light-full-logo.png" alt="Buffalo Collective" loading="lazy">
+    </div>
+
+    <div id="footer-subscribe" class="footer-subscribe">
+      <p class="footer-subscribe-intro">
+        No pep talks. No frameworks. Just honest writing about connection, conditioning, and what it actually takes to build a life that fits the person you&rsquo;re becoming.
+      </p>
+      <div class="bc-form-wrap">
+        <form class="bc-form" id="form-newsletter" novalidate>
+          <div class="bc-form-row bc-form-row--2col">
+            <div class="bc-field">
+              <label class="bc-label" for="nl-firstname">First name</label>
+              <input class="bc-input" type="text" id="nl-firstname" name="firstName" autocomplete="given-name" required />
+            </div>
+            <div class="bc-field">
+              <label class="bc-label" for="nl-email">Email address</label>
+              <input class="bc-input" type="email" id="nl-email" name="email" autocomplete="email" required />
+            </div>
+          </div>
+
+          <div class="bc-hp" aria-hidden="true">
+            <label for="nl-website">Website</label>
+            <input type="text" id="nl-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          </div>
+
+          <div data-turnstile data-theme="dark"></div>
+
+          <div class="bc-form-footer">
+            <button class="bc-btn bc-btn--primary" type="submit">Subscribe to Herd Mentality</button>
+          </div>
+
+          <div class="bc-form-message bc-form-message--success" id="nl-success" aria-live="polite" hidden>
+            Almost there: check your inbox to confirm your subscription.
+          </div>
+          <div class="bc-form-message bc-form-message--error" id="nl-error" aria-live="polite" hidden></div>
+        </form>
+      </div>
+      <script>
+        (function () {
+          const form = document.getElementById("form-newsletter");
+          if (!form) return;
+          const successMsg = document.getElementById("nl-success");
+          const errorMsg = document.getElementById("nl-error");
+          form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+            const btn = form.querySelector("button[type=submit]");
+            successMsg.hidden = true;
+            errorMsg.hidden = true;
+            const data = {
+              firstName: form.firstName.value.trim(),
+              email: form.email.value.trim(),
+              website: form.website.value,
+              "cf-turnstile-response": window.bcTurnstile ? window.bcTurnstile.token(form) : "",
+            };
+            if (!data["cf-turnstile-response"]) {
+              errorMsg.textContent = "One moment — we're still checking you're human. Please try again in a few seconds.";
+              errorMsg.hidden = false;
+              return;
+            }
+            btn.disabled = true;
+            btn.textContent = "Sending…";
+            try {
+              const utmSource = sessionStorage.getItem("bc_utm_source");
+              if (utmSource) data.source = utmSource;
+            } catch (e) { /* sessionStorage unavailable */ }
+            try {
+              const res = await fetch("/.netlify/functions/subscribe", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data),
+              });
+              const json = await res.json();
+              if (res.ok && json.success) {
+                form.reset();
+                form.hidden = true;
+                successMsg.hidden = false;
+              } else {
+                errorMsg.textContent = json.error || "Something went wrong. Please try again.";
+                errorMsg.hidden = false;
+                btn.disabled = false;
+                btn.textContent = "Subscribe to Herd Mentality";
+              }
+            } catch {
+              errorMsg.textContent = "Something went wrong. Please try again.";
+              errorMsg.hidden = false;
+              btn.disabled = false;
+              btn.textContent = "Subscribe to Herd Mentality";
+            }
+            // Turnstile tokens are single-use; get a fresh one for any retry.
+            if (window.bcTurnstile) window.bcTurnstile.reset(form);
+          });
+        })();
+      </script>
+    </div>
+
+    <p class="footer-land">
+      Buffalo Collective is headquartered on Dakota homelands &mdash; Mn&iacute; Sota Makoce &mdash; and we honor the Dakota people as the original and ongoing stewards of this place.
+    </p>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="about.html">About</a>
+      <a href="membership.html">Membership</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+
+    <p class="footer-disclaimer">
+      The information provided on this website does not, and is not intended to, constitute legal or medical advice. All information, content, and materials available on this site are for general educational and informational purposes only.
+    </p>
+
+    <p class="footer-copyright">© 2026 Buffalo Collective LLC</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
